@@ -7,6 +7,7 @@ import type {
 import { getNodeHandler } from "../registry/index.js";
 import { findStartNode, findNextNode } from "./graph.js";
 import { db, nodeRuns, nodes, eq } from "@repo/db";
+import { publishNodeStatus } from "../lib/redis-publisher.js";
 
 const MAX_STEPS = 50;
 
@@ -79,6 +80,9 @@ export async function executeWorkflowWithAudit(
           finishedAt: new Date(),
         })
         .where(eq(nodeRuns.id, nodeRun!.id));
+
+      // Publish real-time status update
+      await publishNodeStatus(executionId, currentNode.id, "success");
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
 
@@ -91,6 +95,9 @@ export async function executeWorkflowWithAudit(
           finishedAt: new Date(),
         })
         .where(eq(nodeRuns.id, nodeRun!.id));
+
+      // Publish real-time status update
+      await publishNodeStatus(executionId, currentNode.id, "error");
 
       console.error(`[Error] Node "${currentNode.id}" failed: ${message}`);
 

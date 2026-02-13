@@ -28,3 +28,34 @@
     outline: none !important;
   }
 }
+
+/* Node glow animations for real-time execution */
+@keyframes glow-success {
+  0%, 100% { box-shadow: 0 0 8px 2px rgba(34, 197, 94, 0.4); }
+  50% { box-shadow: 0 0 16px 4px rgba(34, 197, 94, 0.6); }
+}
+
+@keyframes glow-error {
+  0%, 100% { box-shadow: 0 0 8px 2px rgba(239, 68, 68, 0.4); }
+  50% { box-shadow: 0 0 16px 4px rgba(239, 68, 68, 0.6); }
+}
+
+@keyframes glow-running {
+  0%, 100% { box-shadow: 0 0 8px 2px rgba(59, 130, 246, 0.4); }
+  50% { box-shadow: 0 0 16px 4px rgba(59, 130, 246, 0.6); }
+}
+
+[data-glow-status="success"] {
+  animation: glow-success 1.5s ease-in-out 3;
+  border-color: rgb(34, 197, 94) !important;
+}
+
+[data-glow-status="error"] {
+  animation: glow-error 1.5s ease-in-out 3;
+  border-color: rgb(239, 68, 68) !important;
+}
+
+[data-glow-status="running"] {
+  animation: glow-running 1s ease-in-out infinite;
+  border-color: rgb(59, 130, 246) !important;
+}
