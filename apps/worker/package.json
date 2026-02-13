@@ -2,12 +2,23 @@
   "name": "worker",
   "private": true,
   "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "run:workflow": "tsx src/run.ts"
+  },
   "dependencies": {
+    "@repo/shared": "workspace:*",
     "axios": "^1.13.5",
     "bullmq": "^5.68.0",
     "ioredis": "^5.9.3",
     "isolated-vm": "^6.0.2",
     "mustache": "^4.2.0",
     "openai": "^6.21.0"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/node": "^22.15.3",
+    "tsx": "^4.21.0",
+    "typescript": "5.9.2"
   }
 }

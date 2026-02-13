@@ -1,0 +1,43 @@
+{
+  "id": "wf_001",
+  "name": "Sample 3-Node Workflow",
+  "nodes": [
+    {
+      "id": "trigger",
+      "type": "manual_trigger",
+      "config": {
+        "data": {
+          "message": "Hello from AgenticFlow!",
+          "userId": 1
+        }
+      }
+    },
+    {
+      "id": "fetch_todo",
+      "type": "http_request",
+      "config": {
+        "method": "GET",
+        "url": "https://jsonplaceholder.typicode.com/todos/{{trigger.userId}}"
+      }
+    },
+    {
+      "id": "log_result",
+      "type": "log",
+      "config": {
+        "message": "Trigger said: \"{{trigger.message}}\". Fetched todo: \"{{fetch_todo.title}}\" (completed: {{fetch_todo.completed}})"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "trigger",
+      "target": "fetch_todo"
+    },
+    {
+      "id": "e2",
+      "source": "fetch_todo",
+      "target": "log_result"
+    }
+  ]
+}
