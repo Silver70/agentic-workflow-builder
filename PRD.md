@@ -72,8 +72,8 @@
 
 **Goal**: Trigger a workflow via API and store the result
 
-- Persistence: Set up Prisma + PostgreSQL and save a test workflow
-- The Producer: Build an Express API endpoint `/execute/:id` that kicks off a run
+- Persistence: Set up Drizzle + PostgreSQL and save a test workflow
+- The Producer: Build an Hono API endpoint `/execute/:id` that kicks off a run
 - The Queue: Integrate BullMQ + Redis (API adds jobs → Worker processes)
 - Auditing: Ensure every node start/finish is logged to `Node_Runs`
 

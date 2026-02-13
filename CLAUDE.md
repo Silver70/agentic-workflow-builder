@@ -20,11 +20,13 @@ This is a **Turborepo monorepo** using **pnpm** workspaces with the following st
 ## Development Commands
 
 **Install dependencies:**
+
 ```bash
 pnpm install
 ```
 
 **Run all apps in development:**
+
 ```bash
 pnpm dev
 # Or target specific app:
@@ -33,6 +35,7 @@ pnpm dev --filter=api    # API only
 ```
 
 **Build all packages:**
+
 ```bash
 pnpm build
 # Or target specific package:
@@ -40,17 +43,20 @@ pnpm build --filter=web
 ```
 
 **Linting:**
+
 ```bash
 pnpm lint                # Lint all packages
 pnpm lint --filter=ui    # Lint specific package
 ```
 
 **Type checking:**
+
 ```bash
 pnpm check-types
 ```
 
 **Format code:**
+
 ```bash
 pnpm format
 ```

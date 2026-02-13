@@ -30,3 +30,7 @@ export interface ExecutionResult {
   context: ExecutionContext;
   error?: string;
 }
+
+export type ExecutionStatus = "pending" | "running" | "success" | "error";
+
+export type NodeRunStatus = "running" | "success" | "error";

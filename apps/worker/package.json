@@ -4,9 +4,12 @@
   "version": "0.0.1",
   "type": "module",
   "scripts": {
+    "dev": "tsx watch --env-file=../../.env src/queue.ts",
+    "start": "tsx --env-file=../../.env src/queue.ts",
     "run:workflow": "tsx src/run.ts"
   },
   "dependencies": {
+    "@repo/db": "workspace:*",
     "@repo/shared": "workspace:*",
     "axios": "^1.13.5",
     "bullmq": "^5.68.0",

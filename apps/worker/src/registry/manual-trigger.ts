@@ -5,7 +5,7 @@ import type { NodeHandler } from "./types.js";
 export const manualTriggerHandler: NodeHandler = {
   async execute(
     config: Record<string, unknown>,
-    _context: ExecutionContext
+    _context: ExecutionContext,
   ): Promise<NodeOutput> {
     const parsed = ManualTriggerConfigSchema.parse(config);
     const data = parsed.data ?? {};
