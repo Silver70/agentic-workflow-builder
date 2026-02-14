@@ -20,7 +20,7 @@ export function Toolbar({
   const isDirty = useWorkflowStore((s) => s.isDirty);
 
   return (
-    <div className="h-12 border-b border-gray-800 flex items-center justify-between px-4 bg-gray-900 shrink-0">
+    <div className="h-12 border-b border-gray-800 flex items-center px-4 bg-gray-900 shrink-0">
       <div className="flex items-center gap-3">
         <Link
           to="/"
@@ -29,12 +29,13 @@ export function Toolbar({
           <ArrowLeft size={14} />
           Back
         </Link>
-        <div className="w-px h-5 bg-gray-700" />
+      </div>
+      <div className="flex-1 flex items-center justify-center gap-2">
         <input
           type="text"
           value={workflowName}
           onChange={(e) => setWorkflowName(e.target.value)}
-          className="text-sm font-medium bg-transparent border-none outline-none focus:ring-0 w-48 text-gray-200 placeholder-gray-600"
+          className="text-sm font-medium bg-transparent border-none outline-none focus:ring-0 w-48 text-gray-200 placeholder-gray-600 text-center"
           placeholder="Workflow name"
         />
         {isDirty && (

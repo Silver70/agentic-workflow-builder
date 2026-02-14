@@ -5,6 +5,7 @@ import { logger } from "hono/logger";
 import { cors } from "hono/cors";
 import { workflowRoutes } from "./routes/workflows.js";
 import { executionRoutes } from "./routes/executions.js";
+import { nodeRoutes } from "./routes/nodes.js";
 import { handleWsConnection } from "./lib/ws.js";
 
 const app = new Hono();
@@ -20,6 +21,7 @@ app.get("/health", (c) => c.json({ status: "ok" }));
 
 app.route("/api/workflows", workflowRoutes);
 app.route("/api/executions", executionRoutes);
+app.route("/api/nodes/execute-test", nodeRoutes);
 
 // WebSocket endpoint for real-time execution updates
 app.get(

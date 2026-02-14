@@ -1,11 +1,34 @@
+import { useState, useEffect } from "react";
+import { useMutation } from "@tanstack/react-query";
 import { useWorkflowStore } from "~/stores/workflow-store";
-import { X, Circle } from "lucide-react";
+import { X, Circle, Play, Loader2 } from "lucide-react";
+import { api } from "~/lib/api";
 
 export function ConfigPanel() {
   const selectedNodeId = useWorkflowStore((s) => s.selectedNodeId);
   const nodes = useWorkflowStore((s) => s.nodes);
   const updateNodeConfig = useWorkflowStore((s) => s.updateNodeConfig);
   const setSelectedNodeId = useWorkflowStore((s) => s.setSelectedNodeId);
+
+  const [testResult, setTestResult] = useState<{ success: boolean; output?: unknown; error?: string } | null>(null);
+
+  const testMutation = useMutation({
+    mutationFn: async (payload: { type: string; config: Record<string, unknown> }) => {
+      const res = await api.post("/api/nodes/execute-test", payload);
+      return res.data as { success: boolean; output?: unknown; error?: string };
+    },
+    onSuccess: (data) => setTestResult(data),
+    onError: (err: any) => {
+      const message = err?.response?.data?.error ?? err.message ?? "Unknown error";
+      setTestResult({ success: false, error: message });
+    },
+  });
+
+  // Clear test results when switching nodes
+  useEffect(() => {
+    setTestResult(null);
+    testMutation.reset();
+  }, [selectedNodeId]);
 
   const node = nodes.find((n) => n.id === selectedNodeId);
 
@@ -122,7 +145,46 @@ export function ConfigPanel() {
             This node triggers the workflow manually. No configuration needed.
           </p>
         )}
+
+        {/* Test Run Output */}
+        {testResult && (
+          <div className="mt-2">
+            <label className="block text-xs font-medium text-gray-500 mb-1.5">Test Output</label>
+            {testResult.success ? (
+              <pre className="w-full px-3 py-2 border border-gray-800 rounded-lg bg-gray-900 text-green-400 text-xs font-mono overflow-x-auto whitespace-pre-wrap max-h-48 overflow-y-auto">
+                {JSON.stringify(testResult.output, null, 2)}
+              </pre>
+            ) : (
+              <pre className="w-full px-3 py-2 border border-red-900/50 rounded-lg bg-gray-900 text-red-400 text-xs font-mono overflow-x-auto whitespace-pre-wrap max-h-48 overflow-y-auto">
+                {testResult.error}
+              </pre>
+            )}
+          </div>
+        )}
       </div>
+
+      {/* Test Run Footer */}
+      {(node.type === "http_request" || node.type === "log") && (
+        <div className="p-4 border-t border-gray-800">
+          <button
+            onClick={() => testMutation.mutate({ type: node.type!, config })}
+            disabled={testMutation.isPending}
+            className="w-full flex items-center justify-center gap-2 px-3 py-2 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-medium rounded-lg transition-colors"
+          >
+            {testMutation.isPending ? (
+              <>
+                <Loader2 size={14} className="animate-spin" />
+                Running...
+              </>
+            ) : (
+              <>
+                <Play size={14} />
+                Test Run
+              </>
+            )}
+          </button>
+        </div>
+      )}
     </div>
   );
 }
