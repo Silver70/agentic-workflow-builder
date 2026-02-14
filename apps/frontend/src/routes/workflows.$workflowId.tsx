@@ -74,14 +74,14 @@ function WorkflowEditor() {
           isExecuting={executeMutation.isPending}
         />
         {activeExecutionId && (
-          <div className="px-4 py-1.5 bg-blue-50 dark:bg-blue-900/20 border-b text-xs flex items-center gap-2">
-            <span className="text-blue-600 dark:text-blue-400">
+          <div className="px-4 py-1.5 bg-blue-900/20 border-b border-gray-800 text-xs flex items-center gap-2">
+            <span className="text-blue-400">
               Execution running...
             </span>
             <Link
               to="/executions/$executionId"
               params={{ executionId: activeExecutionId }}
-              className="text-indigo-600 hover:underline"
+              className="text-blue-400 hover:underline"
             >
               View details
             </Link>

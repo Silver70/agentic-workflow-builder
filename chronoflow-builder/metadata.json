@@ -1,0 +1,5 @@
+{
+  "name": "ChronoFlow Builder",
+  "description": "A high-fidelity workflow automation builder with drag-and-drop canvas, property configuration, and dark mode UI.",
+  "requestFramePermissions": []
+}

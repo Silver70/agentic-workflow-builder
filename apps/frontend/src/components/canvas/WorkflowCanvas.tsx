@@ -80,7 +80,7 @@ export function WorkflowCanvas({ nodeStatuses }: WorkflowCanvasProps) {
   );
 
   return (
-    <div ref={reactFlowWrapper} className="flex-1">
+    <div ref={reactFlowWrapper} className="flex-1 bg-gray-950">
       <ReactFlow
         nodes={displayNodes}
         edges={edges}
@@ -96,9 +96,9 @@ export function WorkflowCanvas({ nodeStatuses }: WorkflowCanvasProps) {
         onPaneClick={() => setSelectedNodeId(null)}
         nodeTypes={nodeTypes}
         fitView
-        className="bg-gray-50 dark:bg-gray-950"
+        className="bg-gray-950"
       >
-        <Background gap={16} size={1} />
+        <Background gap={20} size={1} color="rgb(55, 65, 81)" />
         <Controls />
         <MiniMap />
       </ReactFlow>

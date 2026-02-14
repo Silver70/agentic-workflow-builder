@@ -13,13 +13,13 @@ export function WorkflowCard({
   onExecute,
 }: WorkflowCardProps) {
   return (
-    <div className="border rounded-lg p-4 bg-white dark:bg-gray-900 hover:shadow-md transition-shadow">
+    <div className="border border-gray-800 rounded-lg p-4 bg-gray-900 hover:border-gray-600 transition-all">
       <div className="flex items-start justify-between">
         <div className="min-w-0 flex-1">
           <Link
             to="/workflows/$workflowId"
             params={{ workflowId: workflow.id }}
-            className="text-base font-medium text-gray-900 dark:text-gray-100 hover:text-indigo-600 truncate block"
+            className="text-base font-medium text-gray-100 hover:text-blue-400 truncate block"
           >
             {workflow.name}
           </Link>
@@ -30,8 +30,8 @@ export function WorkflowCard({
         <span
           className={`text-xs px-2 py-0.5 rounded-full ${
             workflow.isActive
-              ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400"
-              : "bg-gray-100 text-gray-500 dark:bg-gray-800 dark:text-gray-400"
+              ? "bg-green-900/30 text-green-400 border border-green-800"
+              : "bg-gray-800 text-gray-400 border border-gray-700"
           }`}
         >
           {workflow.isActive ? "Active" : "Inactive"}
@@ -41,7 +41,7 @@ export function WorkflowCard({
         <Link
           to="/workflows/$workflowId"
           params={{ workflowId: workflow.id }}
-          className="text-xs px-3 py-1.5 bg-indigo-600 text-white rounded hover:bg-indigo-700 transition-colors"
+          className="text-xs px-3 py-1.5 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
         >
           Edit
         </Link>
@@ -53,7 +53,7 @@ export function WorkflowCard({
         </button>
         <button
           onClick={() => onDelete(workflow.id)}
-          className="text-xs px-3 py-1.5 bg-red-50 text-red-600 rounded hover:bg-red-100 dark:bg-red-900/20 dark:hover:bg-red-900/40 transition-colors ml-auto"
+          className="text-xs px-3 py-1.5 bg-red-900/30 text-red-400 rounded hover:bg-red-900/50 transition-colors ml-auto"
         >
           Delete
         </button>

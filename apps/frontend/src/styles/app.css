@@ -6,22 +6,22 @@
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+    border-color: var(--color-gray-800, currentcolor);
   }
 }
 
 @layer base {
   html {
-    color-scheme: light dark;
+    color-scheme: dark;
   }
 
   * {
-    @apply border-gray-200 dark:border-gray-800;
+    @apply border-gray-800;
   }
 
   html,
   body {
-    @apply text-gray-900 bg-gray-50 dark:bg-gray-950 dark:text-gray-200;
+    @apply text-gray-200 bg-gray-950;
   }
 
   .using-mouse * {
@@ -58,4 +58,52 @@
 [data-glow-status="running"] {
   animation: glow-running 1s ease-in-out infinite;
   border-color: rgb(59, 130, 246) !important;
+}
+
+/* React Flow dark theme overrides */
+.react-flow__controls {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+  border-radius: 0.5rem !important;
+  border: 1px solid rgb(55, 65, 81) !important;
+  overflow: hidden !important;
+}
+
+.react-flow__controls-button {
+  background: rgb(17, 24, 39) !important;
+  fill: rgb(156, 163, 175) !important;
+  border-bottom: 1px solid rgb(55, 65, 81) !important;
+}
+
+.react-flow__controls-button:hover {
+  background: rgb(31, 41, 55) !important;
+  fill: rgb(229, 231, 235) !important;
+}
+
+.react-flow__minimap {
+  background: rgb(17, 24, 39) !important;
+  border-radius: 0.5rem !important;
+  border: 1px solid rgb(55, 65, 81) !important;
+}
+
+.react-flow__minimap-mask {
+  fill: rgba(59, 130, 246, 0.1) !important;
+  stroke: rgb(59, 130, 246) !important;
+  stroke-width: 2 !important;
+}
+
+.react-flow__minimap-node {
+  fill: rgb(55, 65, 81) !important;
+  stroke: rgb(75, 85, 99) !important;
+}
+
+.react-flow__edge-path {
+  stroke: rgb(75, 85, 99) !important;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: rgb(59, 130, 246) !important;
+}
+
+.react-flow__attribution {
+  display: none !important;
 }

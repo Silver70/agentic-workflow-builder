@@ -50,11 +50,11 @@ function Dashboard() {
   return (
     <div className="max-w-5xl mx-auto w-full px-6 py-8">
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold">Workflows</h1>
+        <h1 className="text-2xl font-bold text-gray-100">Workflows</h1>
         <button
           onClick={() => createMutation.mutate()}
           disabled={createMutation.isPending}
-          className="px-4 py-2 bg-indigo-600 text-white text-sm rounded-lg hover:bg-indigo-700 disabled:opacity-50 transition-colors"
+          className="px-4 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 disabled:opacity-50 transition-colors shadow-lg shadow-blue-900/30"
         >
           {createMutation.isPending ? "Creating..." : "New Workflow"}
         </button>
@@ -63,7 +63,7 @@ function Dashboard() {
       {workflows.length === 0 ? (
         <div className="text-center py-20 text-gray-500">
           <p className="text-lg">No workflows yet</p>
-          <p className="text-sm mt-1">Create your first workflow to get started.</p>
+          <p className="text-sm mt-1 text-gray-600">Create your first workflow to get started.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
